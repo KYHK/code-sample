@@ -1,0 +1,19 @@
+# Local configuration and credentials
+.env*
+.google-account.json
+*.pem
+*.key
+*.p12
+*.p8
+service-account*.json
+credentials*.json
+
+# Build output and caches
+node_modules/
+/nestjs/dist/
+/spring/.gradle/
+/spring/build/
+/spring/target/
+__pycache__/
+
+.DS_Store
