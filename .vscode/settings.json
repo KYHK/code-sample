@@ -1,0 +1,16 @@
+{
+    "intellij.projects": [
+        {
+            "type": "gradle",
+            "path": "file:///$PROJECT_DIR$/spring/build.gradle.kts"
+        }
+    ],
+    "gradle.nestedProjects": ["spring"],
+    "[kotlin]": {
+        "editor.defaultFormatter": "jetbrains.kotlin-server"
+    },
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.import.gradle.wrapper.enabled": true,
+    "java.import.gradle.version": "8.14.3"
+}

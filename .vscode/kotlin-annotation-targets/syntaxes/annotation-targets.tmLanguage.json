@@ -1,0 +1,14 @@
+{
+  "scopeName": "kotlin.annotation-targets.injection",
+  "injectionSelector": "L:source.kotlin -comment -string",
+  "patterns": [
+    {
+      "match": "(@)(field|property|get|set|receiver|param|setparam|delegate|file)(:)",
+      "captures": {
+        "1": { "name": "punctuation.definition.annotation.kotlin" },
+        "2": { "name": "keyword.other.annotation.use-site.kotlin" },
+        "3": { "name": "punctuation.separator.annotation.kotlin" }
+      }
+    }
+  ]
+}

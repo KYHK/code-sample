@@ -1,0 +1,21 @@
+{
+  "name": "kotlin-annotation-targets",
+  "displayName": "Kotlin Annotation Targets",
+  "description": "Highlight Kotlin annotation use-site targets alongside the JetBrains language server.",
+  "version": "0.0.1",
+  "publisher": "code-sample",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.43.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "kotlin.annotation-targets.injection",
+        "path": "./syntaxes/annotation-targets.tmLanguage.json",
+        "injectTo": ["source.kotlin"]
+      }
+    ]
+  }
+}

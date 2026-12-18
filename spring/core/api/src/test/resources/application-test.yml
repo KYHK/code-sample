@@ -1,0 +1,10 @@
+sample:
+  datasource:
+    primary:
+      jdbc-url: jdbc:mysql://localhost:13306/documents?useAffectedRows=false
+      username: sample_writer
+      password: local-writer-only
+    replica:
+      jdbc-url: jdbc:mysql://localhost:13307/documents
+      username: sample_reader
+      password: local-reader-only
