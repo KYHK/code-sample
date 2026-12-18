@@ -1,0 +1,42 @@
+x-mysql: &mysql
+  image: mysql:8.0.35
+  environment:
+    MYSQL_ROOT_HOST: localhost
+    MYSQL_ROOT_PASSWORD: local-admin-only
+  healthcheck:
+    test:
+      - CMD-SHELL
+      - >-
+        MYSQL_PWD=local-reader-only mysql --protocol=TCP -h localhost
+        -u sample_reader -Nse "SELECT id FROM documents.documents WHERE id = 1"
+        | grep -qx 1
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  primary:
+    <<: *mysql
+    command: [mysqld, --server-id=1, --log-bin=mysql-bin, --gtid-mode=ON, --enforce-gtid-consistency=ON]
+    ports:
+      - '13306:3306'
+    volumes:
+      - primary-audit-data:/var/lib/mysql
+      - ./test-db/primary.sql:/docker-entrypoint-initdb.d/primary.sql:ro
+
+  replica:
+    <<: *mysql
+    command:
+      [mysqld, --server-id=2, --log-bin=mysql-bin, --relay-log=replica-relay, --gtid-mode=ON, --enforce-gtid-consistency=ON]
+    depends_on:
+      primary:
+        condition: service_healthy
+    ports:
+      - '13307:3306'
+    volumes:
+      - replica-audit-data:/var/lib/mysql
+      - ./test-db/replica.sql:/docker-entrypoint-initdb.d/replica.sql:ro
+
+volumes:
+  primary-audit-data:
+  replica-audit-data:
