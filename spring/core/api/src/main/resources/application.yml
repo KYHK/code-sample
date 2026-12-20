@@ -1,0 +1,33 @@
+server:
+  address: localhost
+  port: ${PORT:8080}
+
+spring:
+  autoconfigure:
+    exclude: com.linecorp.kotlinjdsl.support.spring.data.jpa.autoconfigure.KotlinJdslAutoConfiguration
+  data:
+    jpa:
+      repositories:
+        enabled: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.hbm2ddl.auto: validate
+  sql:
+    init:
+      mode: never
+
+sample:
+  datasource:
+    primary:
+      pool-name: primary
+      # A PATCH with the same title still matches the document.
+      jdbc-url: jdbc:mysql://${PRIMARY_DB_HOST}:${PRIMARY_DB_PORT:3306}/${DB_NAME}?useAffectedRows=false
+      username: ${PRIMARY_DB_USER}
+      password: ${PRIMARY_DB_PASSWORD}
+    replica:
+      pool-name: replica
+      jdbc-url: jdbc:mysql://${REPLICA_DB_HOST}:${REPLICA_DB_PORT:3306}/${DB_NAME}
+      username: ${REPLICA_DB_USER}
+      password: ${REPLICA_DB_PASSWORD}
+      read-only: true

@@ -12,7 +12,8 @@ credentials*.json
 node_modules/
 /nestjs/dist/
 /spring/.gradle/
-/spring/build/
+/spring/**/bin/
+/spring/**/build/
 /spring/target/
 __pycache__/
 
